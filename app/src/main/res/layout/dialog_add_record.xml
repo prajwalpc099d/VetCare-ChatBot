@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/etRecordTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Record Title"
+        android:inputType="textCapWords"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etRecordDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Description"
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="2"
+        android:maxLines="4"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etVetName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Veterinarian Name (optional)"
+        android:inputType="textCapWords"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etNextDue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Next Due Date (optional)"
+        android:inputType="text"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+</LinearLayout> 

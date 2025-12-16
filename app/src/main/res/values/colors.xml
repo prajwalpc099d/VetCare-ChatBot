@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Veterinary Theme Colors -->
+    <color name="vet_primary">#388E3C</color> <!-- Deep Green -->
+    <color name="vet_primary_dark">#256029</color> <!-- Darker Green -->
+    <color name="vet_accent">#4DB6AC</color> <!-- Teal -->
+    <color name="vet_background">#F5F9F6</color> <!-- Gentle off-white/green -->
+    <color name="vet_surface">#FFFFFF</color> <!-- Card/Surface White -->
+    <color name="vet_text_primary">#1B3A2B</color> <!-- Deep earthy brown/green -->
+    <color name="vet_text_secondary">#4E6E5D</color> <!-- Muted green-brown -->
+    <color name="vet_button">#43A047</color> <!-- Button Green -->
+    <color name="vet_button_text">#FFFFFF</color>
+    <color name="vet_user_msg_bg">#E8F5E9</color> <!-- Light green for user -->
+    <color name="vet_bot_msg_bg">#E0F2F1</color> <!-- Light teal for bot -->
+    <color name="vet_border">#B2DFDB</color> <!-- Soft teal border -->
+    <!-- Default colors for compatibility -->
+    <color name="colorPrimary">@color/vet_primary</color>
+    <color name="colorPrimaryDark">@color/vet_primary_dark</color>
+    <color name="colorAccent">@color/vet_accent</color>
+</resources>

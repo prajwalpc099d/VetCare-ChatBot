@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "796079075669",
+    "project_id": "vetcare-chatbot",
+    "storage_bucket": "vetcare-chatbot.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:796079075669:android:4a3b6525a35535ff267fdc",
+        "android_client_info": {
+          "package_name": "com.prajwalkulkarni.vetcarechatbot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAL7I4qLi1ryJG-patdCFD-gxAtZEitk8c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/etPetName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Pet Name"
+        android:inputType="textCapWords"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etPetSpecies"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Species (e.g., Dog, Cat, Bird)"
+        android:inputType="textCapWords"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etPetBreed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Breed (e.g., Golden Retriever, Persian)"
+        android:inputType="textCapWords"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etPetAge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Age (years)"
+        android:inputType="number"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/etPetWeight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Weight (kg)"
+        android:inputType="numberDecimal"
+        android:background="@drawable/edit_text_background"
+        android:padding="12dp" />
+
+</LinearLayout> 

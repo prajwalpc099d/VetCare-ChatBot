@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Search Radius (km)" />
+
+    <SeekBar
+        android:id="@+id/seekRadius"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:min="2"
+        android:max="20"
+        android:progress="5" />
+
+    <TextView
+        android:id="@+id/tvRadiusValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="5 km"
+        android:layout_marginBottom="12dp" />
+
+    <CheckBox
+        android:id="@+id/cbOpenNow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Open Now" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Minimum Rating" />
+
+    <RadioGroup
+        android:id="@+id/rgMinRating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton android:id="@+id/rbRating3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3.0+" />
+        <RadioButton android:id="@+id/rbRating35" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3.5+" />
+        <RadioButton android:id="@+id/rbRating4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4.0+" />
+        <RadioButton android:id="@+id/rbRating45" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4.5+" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Keyword (optional)" />
+
+    <EditText
+        android:id="@+id/etKeyword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="e.g. emergency, cat" />
+
+    <CheckBox
+        android:id="@+id/cbWithPhotos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show only clinics with photos" />
+
+    <Button
+        android:id="@+id/btnApplyFilters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Apply"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>

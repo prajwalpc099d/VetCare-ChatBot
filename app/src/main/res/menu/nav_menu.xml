@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_profile"
+            android:icon="@drawable/ic_person"
+            android:title="Profile" />
+
+        <item
+            android:id="@+id/nav_pet_records"
+            android:icon="@drawable/ic_records"
+            android:title="Pet Records" />
+
+        <item
+            android:id="@+id/nav_find_vets"
+            android:icon="@drawable/ic_locate"
+            android:title="Find Vets" />
+
+        <item
+            android:id="@+id/nav_appointments"
+            android:icon="@drawable/ic_appointments"
+            android:title="Appointments" />
+            
+        <item
+            android:id="@+id/nav_clear_chat"
+            android:icon="@android:drawable/ic_menu_delete"
+            android:title="Clear Chat" />
+    </group>
+
+    <group android:id="@+id/nav_group_bottom">
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@drawable/ic_logout"
+            android:title="Logout" />
+    </group>
+    
+</menu> 

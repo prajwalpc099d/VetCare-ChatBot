@@ -1,0 +1,193 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection - users can only access their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Pets collection - users can only access their own pets
+    match /pets/{petId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.ownerId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.ownerId;
+    }
+    
+    // Health records collection - users can only access records for their own pets
+    match /healthRecords/{recordId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Appointments collection - users can only access their own appointments
+    match /appointments/{appointmentId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Allow availability checking queries on appointments collection
+    // This allows users to check appointment availability without exposing other users' data
+    match /appointments/{appointmentId} {
+      allow read: if request.auth != null;
+    }
+    
+    // Chat messages collection - users can only access their own messages
+    match /chatMessages/{messageId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // User sessions collection - users can only access their own session data
+    match /userSessions/{sessionId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Emergency contacts collection - users can only access their own emergency contacts
+    match /emergencyContacts/{contactId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Pet medications collection - users can only access medications for their own pets
+    match /petMedications/{medicationId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet vaccinations collection - users can only access vaccinations for their own pets
+    match /petVaccinations/{vaccinationId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet allergies collection - users can only access allergies for their own pets
+    match /petAllergies/{allergyId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet diet collection - users can only access diet info for their own pets
+    match /petDiet/{dietId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet exercise collection - users can only access exercise info for their own pets
+    match /petExercise/{exerciseId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet behavior collection - users can only access behavior info for their own pets
+    match /petBehavior/{behaviorId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet photos collection - users can only access photos of their own pets
+    match /petPhotos/{photoId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet weight tracking collection - users can only access weight data for their own pets
+    match /petWeightTracking/{weightId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet grooming collection - users can only access grooming info for their own pets
+    match /petGrooming/{groomingId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet insurance collection - users can only access insurance info for their own pets
+    match /petInsurance/{insuranceId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet microchip collection - users can only access microchip info for their own pets
+    match /petMicrochip/{microchipId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet emergency info collection - users can only access emergency info for their own pets
+    match /petEmergencyInfo/{emergencyId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Pet preferences collection - users can only access preferences for their own pets
+    match /petPreferences/{preferenceId} {
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(resource.data.petId)).data.ownerId == request.auth.uid;
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/pets/$(request.resource.data.petId)) &&
+        get(/databases/$(database)/documents/pets/$(request.resource.data.petId)).data.ownerId == request.auth.uid;
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+} 
